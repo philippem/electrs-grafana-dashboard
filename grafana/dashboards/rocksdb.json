@@ -34,10 +34,80 @@
   "panels": [
 
     {
+      "id": 15,
+      "title": "Initial Sync Progress",
+      "type": "gauge",
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 6 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "initial_sync_progress_pct",
+          "legendFormat": "progress"
+        }
+      ],
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"] },
+        "orientation": "auto",
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "value": null,  "color": "red" },
+              { "value": 50,    "color": "yellow" },
+              { "value": 99,    "color": "green" }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+
+    {
+      "id": 16,
+      "title": "Indexed Height",
+      "type": "stat",
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 6 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "initial_sync_height",
+          "legendFormat": "height"
+        }
+      ],
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"] },
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "auto",
+        "orientation": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "value": null, "color": "blue" }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+
+    {
       "id": 1,
       "title": "Write Stopped",
       "type": "stat",
-      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 4 },
+      "gridPos": { "x": 0, "y": 6, "w": 6, "h": 4 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
         {
@@ -74,7 +144,7 @@
       "id": 2,
       "title": "Delayed Write Rate",
       "type": "stat",
-      "gridPos": { "x": 6, "y": 0, "w": 6, "h": 4 },
+      "gridPos": { "x": 6, "y": 6, "w": 6, "h": 4 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
         {
@@ -109,7 +179,7 @@
       "id": 3,
       "title": "Running Compactions",
       "type": "stat",
-      "gridPos": { "x": 12, "y": 0, "w": 6, "h": 4 },
+      "gridPos": { "x": 12, "y": 6, "w": 6, "h": 4 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
         {
@@ -142,7 +212,7 @@
       "id": 4,
       "title": "Running Flushes",
       "type": "stat",
-      "gridPos": { "x": 18, "y": 0, "w": 6, "h": 4 },
+      "gridPos": { "x": 18, "y": 6, "w": 6, "h": 4 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
         {
@@ -176,7 +246,7 @@
       "title": "L0 File Count (write-stall risk)",
       "description": "Number of SST files at L0. Write stalls trigger at the level0_slowdown_writes_trigger (default 20) and stop at level0_stop_writes_trigger (default 36). During initial sync these triggers are disabled.",
       "type": "timeseries",
-      "gridPos": { "x": 0, "y": 4, "w": 24, "h": 8 },
+      "gridPos": { "x": 0, "y": 10, "w": 24, "h": 8 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
         {
@@ -209,7 +279,7 @@
       "title": "Files per Level",
       "description": "Number of SST files at each compaction level across all selected databases.",
       "type": "timeseries",
-      "gridPos": { "x": 0, "y": 12, "w": 12, "h": 8 },
+      "gridPos": { "x": 0, "y": 18, "w": 12, "h": 8 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
         {
@@ -242,7 +312,7 @@
       "title": "Pending Compaction Bytes",
       "description": "Estimated bytes that still need to be compacted. High values indicate compaction is falling behind writes.",
       "type": "timeseries",
-      "gridPos": { "x": 12, "y": 12, "w": 12, "h": 8 },
+      "gridPos": { "x": 12, "y": 18, "w": 12, "h": 8 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
         {
@@ -276,7 +346,7 @@
       "title": "Memtable Size",
       "description": "Total size of active + immutable memtables. When this is large, a flush is imminent.",
       "type": "timeseries",
-      "gridPos": { "x": 0, "y": 20, "w": 12, "h": 8 },
+      "gridPos": { "x": 0, "y": 26, "w": 12, "h": 8 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
         {
@@ -315,7 +385,7 @@
       "title": "Immutable Memtables",
       "description": "Number of immutable (flushed-pending) memtables. A high count means flushing is slow.",
       "type": "timeseries",
-      "gridPos": { "x": 12, "y": 20, "w": 12, "h": 8 },
+      "gridPos": { "x": 12, "y": 26, "w": 12, "h": 8 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
         {
@@ -347,7 +417,7 @@
       "id": 10,
       "title": "Block Cache Usage",
       "type": "timeseries",
-      "gridPos": { "x": 0, "y": 28, "w": 12, "h": 8 },
+      "gridPos": { "x": 0, "y": 34, "w": 12, "h": 8 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
         {
@@ -391,7 +461,7 @@
       "title": "SST File Size",
       "description": "Total vs live SST file sizes. Total includes obsolete files not yet deleted; live is what actually matters.",
       "type": "timeseries",
-      "gridPos": { "x": 12, "y": 28, "w": 12, "h": 8 },
+      "gridPos": { "x": 12, "y": 34, "w": 12, "h": 8 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
         {
@@ -429,7 +499,7 @@
       "id": 12,
       "title": "Estimated Key Count",
       "type": "timeseries",
-      "gridPos": { "x": 0, "y": 36, "w": 12, "h": 8 },
+      "gridPos": { "x": 0, "y": 42, "w": 12, "h": 8 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
         {
@@ -461,7 +531,7 @@
       "id": 13,
       "title": "Estimated Live Data Size",
       "type": "timeseries",
-      "gridPos": { "x": 12, "y": 36, "w": 12, "h": 8 },
+      "gridPos": { "x": 12, "y": 42, "w": 12, "h": 8 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
         {
@@ -494,7 +564,7 @@
       "id": 14,
       "title": "Background Errors",
       "type": "timeseries",
-      "gridPos": { "x": 0, "y": 44, "w": 24, "h": 6 },
+      "gridPos": { "x": 0, "y": 50, "w": 24, "h": 6 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
         {
